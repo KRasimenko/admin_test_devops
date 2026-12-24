@@ -1,0 +1,9 @@
+.git
+.github
+*.md
+coverage.out
+.golangci.yml
+.dockerignore
+Dockerfile
+proto/
+**/*_test.go

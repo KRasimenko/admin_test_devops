@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package event;
+
+option go_package = "github.com/triddov/event-service/pb";
+
+service EventService {
+  rpc Create(CreateRequest) returns (CreateResponse);
+  rpc GetByID(GetByIDRequest) returns (GetByIDResponse);
+  rpc BuyTicket(BuyTicketRequest) returns (BuyTicketResponse);
+}
+
+message Event {
+  string id = 1;
+  string title = 2;
+  string venue = 3;
+  int64 event_date = 4;
+  double ticket_price = 5;
+  int32 tickets_left = 6;
+}
+
+message CreateRequest {
+  Event event = 1;
+}
+
+message CreateResponse {
+  string id = 1;
+}
+
+message GetByIDRequest {
+  string id = 1;
+}
+
+message GetByIDResponse {
+  Event event = 1;
+}
+
+message BuyTicketRequest {
+  string id = 1;
+}
+
+message BuyTicketResponse {
+  string status = 1;
+}
